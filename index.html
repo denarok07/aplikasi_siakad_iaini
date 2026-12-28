@@ -536,6 +536,13 @@
 
     const DEVICE = deteksiPerangkat();
 
+    function escJs(s) {
+      return String(s == null ? "" : s)
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'")
+        .replace(/"/g, "&quot;");
+    }
+
     function urlMasihPlaceholder(url) {
       if (!url) return true;
       return /GANTI_|USERNAME_GITHUB/i.test(url);
@@ -584,7 +591,7 @@
           teksTombol = "💻 Installer .EXE " + p.labelPendek;
         }
         const cls = p.kode === "s2" ? "btn btn-gold btn-sm" : "btn btn-primary btn-sm";
-        return `<button type="button" class="${cls}" style="border:1px solid rgba(255,255,255,0.4);" onclick="jalankanAksiUrl('${urlTarget}', '${p.judulLengkap}', '${DEVICE.nama}')">${teksTombol}</button>`;
+        return `<button type="button" class="${cls}" style="border:1px solid rgba(255,255,255,0.4);" onclick="jalankanAksiUrl('${escJs(urlTarget)}', '${escJs(p.judulLengkap)}', '${escJs(DEVICE.nama)}')">${teksTombol}</button>`;
       }).join("");
 
       box.innerHTML = `
@@ -625,7 +632,7 @@
               </div>
             </div>
             <div class="no-print" style="display:flex;gap:7px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-outline btn-sm" onclick="jalankanAksiUrl('${p.webExecUrl}', '${p.judulLengkap}', 'Portal Web')">🌐 Buka Versi Web Langsung</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="jalankanAksiUrl('${escJs(p.webExecUrl)}', '${escJs(p.judulLengkap)}', 'Portal Web')">🌐 Buka Versi Web Langsung</button>
               <a class="btn btn-ghost btn-sm" href="${p.sidMicrosite}" target="_blank" rel="noopener">↗ Microsite s.id</a>
             </div>
           </div>
@@ -647,10 +654,10 @@
                 </p>
               </div>
               <div class="btn-stack no-print">
-                <button type="button" class="btn btn-primary btn-full" onclick="jalankanAksiUrl('${p.androidApkUrl}', '${p.judulLengkap}', 'Android APK')">⬇️ Unduh File APK (${p.labelPendek})</button>
+                <button type="button" class="btn btn-primary btn-full" onclick="jalankanAksiUrl('${escJs(p.androidApkUrl)}', '${escJs(p.judulLengkap)}', 'Android APK')">⬇️ Unduh File APK (${p.labelPendek})</button>
                 <div class="btn-row">
-                  <button type="button" class="btn btn-ghost btn-sm" onclick="bukaPanduan('android', '${p.judulLengkap}')">📖 Cara Pasang</button>
-                  <button type="button" class="btn btn-ghost btn-sm" onclick="salinTautan('${p.androidApkUrl}', 'APK ${p.labelPendek}')">📋 Salin Link</button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="bukaPanduan('android', '${escJs(p.judulLengkap)}')">📖 Cara Pasang</button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="salinTautan('${escJs(p.androidApkUrl)}', 'APK ${escJs(p.labelPendek)}')">📋 Salin Link</button>
                 </div>
               </div>
             </div>
@@ -671,10 +678,10 @@
                 </p>
               </div>
               <div class="btn-stack no-print">
-                <button type="button" class="btn btn-gold btn-full" onclick="jalankanAksiUrl('${p.iosWebAppUrl}', '${p.judulLengkap}', 'iPhone / iOS')">🍎 Buka &amp; Pasang di iPhone</button>
+                <button type="button" class="btn btn-gold btn-full" onclick="jalankanAksiUrl('${escJs(p.iosWebAppUrl)}', '${escJs(p.judulLengkap)}', 'iPhone / iOS')">🍎 Buka &amp; Pasang di iPhone</button>
                 <div class="btn-row">
-                  <button type="button" class="btn btn-ghost btn-sm" onclick="bukaPanduan('ios', '${p.judulLengkap}')">📖 Cara Pasang</button>
-                  <button type="button" class="btn btn-ghost btn-sm" onclick="salinTautan('${p.iosWebAppUrl}', 'iOS ${p.labelPendek}')">📋 Salin Link</button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="bukaPanduan('ios', '${escJs(p.judulLengkap)}')">📖 Cara Pasang</button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="salinTautan('${escJs(p.iosWebAppUrl)}', 'iOS ${escJs(p.labelPendek)}')">📋 Salin Link</button>
                 </div>
               </div>
             </div>
@@ -695,10 +702,10 @@
                 </p>
               </div>
               <div class="btn-stack no-print">
-                <button type="button" class="btn btn-primary btn-full" onclick="jalankanAksiUrl('${p.windowsSetupUrl}', '${p.judulLengkap}', 'Windows Setup EXE')">💻 Unduh Installer Setup (.EXE)</button>
+                <button type="button" class="btn btn-primary btn-full" onclick="jalankanAksiUrl('${escJs(p.windowsSetupUrl)}', '${escJs(p.judulLengkap)}', 'Windows Setup EXE')">💻 Unduh Installer Setup (.EXE)</button>
                 <div class="btn-row">
-                  <button type="button" class="btn btn-outline btn-sm" onclick="jalankanAksiUrl('${p.windowsPortableUrl}', '${p.judulLengkap}', 'Windows Portable EXE')">🧳 Versi Portable</button>
-                  <button type="button" class="btn btn-ghost btn-sm" onclick="bukaPanduan('windows', '${p.judulLengkap}')">📖 Panduan PC</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="jalankanAksiUrl('${escJs(p.windowsPortableUrl)}', '${escJs(p.judulLengkap)}', 'Windows Portable EXE')">🧳 Versi Portable</button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="bukaPanduan('windows', '${escJs(p.judulLengkap)}')">📖 Panduan PC</button>
                 </div>
               </div>
             </div>
