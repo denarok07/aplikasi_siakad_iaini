@@ -39,7 +39,7 @@ window.SIAKAD_APPS_CONFIG = {
     packageId: "ac.id.iaini.mhki.siakad",
     sidMicrosite: "https://s.id/MHKI-IAINI",
     webExecUrl: "https://script.google.com/macros/s/AKfycbyP1VBohJKqlCEDqB6WCCZOaA9Y58kwcL5Crf7mK_GQm1R8tR-Vo-TwdVFKm9lmvKzuoQ/exec",
-    androidApkUrl: "https://github.com/denarok07/siakad-mhki-apk/releases/latest/download/SIAKAD-S2-MHKI-v1.0.apk",
+    androidApkUrl: "https://github.com/denarok07/siakad-mhki-apk/releases/download/v1.0.0/SIAKAD-S2-MHKI-v1.0.1.apk",
     iosWebAppUrl: "https://denarok07.github.io/siakad-mhki-iOS/",
     windowsSetupUrl: "https://github.com/denarok07/siakad-mhki-desktop/releases/latest/download/SIAKAD-S2-MHKI-Setup-1.0.0.exe",
     windowsPortableUrl: "https://github.com/denarok07/siakad-mhki-desktop/releases/latest/download/SIAKAD-S2-MHKI-Portable-1.0.0.exe"
