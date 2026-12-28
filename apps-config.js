@@ -23,7 +23,7 @@ window.SIAKAD_APPS_CONFIG = {
   s1: {
     kode: "s1",
     labelPendek: "Sarjana (S1)",
-    judulLengkap: "SIAKAD IAINI — Program Sarjana (S1 & Ma'had)",
+    judulLengkap: "SIAKAD IAINI — Program Sarjana (S1 & Ma’had)",
     cakupanProdi: "HKI • PBA • IAT • IHA • MPI • Tata Usaha & Ormawa",
     ikon: "./assets/icon-s1.png",
     versi: "v1.0.0",
